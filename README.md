@@ -97,6 +97,19 @@ STARBOX_DEPLOYMENT_URL=https://your-domain.example npm run deploy:verify
 
 UI primitives 采用 [COSS](https://github.com/cosscom/coss) 的 copy/paste-and-own 模式，图标使用 [Phosphor Icons](https://phosphoricons.com/)。
 
+### 更新 COSS 组件
+
+通过 shadcn CLI 按组件同步。官方源码放在 `src/components/coss/`，业务页面继续使用 `src/components/ui/`。已迁移的 Collapsible 在封装层保留减少动画偏好和原有导出。其他组件仍在原目录，首次引入时需要对照旧实现迁移定制逻辑。
+
+```bash
+npm run coss:check -- @coss/collapsible --diff
+npm run coss:add -- @coss/collapsible
+npm run coss:verify
+npm run check
+```
+
+第一条命令只预览。确认文件、依赖和样式变更后再执行第二条，按提示逐项决定是否覆盖。提交前检查 Git 差异。
+
 [Workers AI](WORKERS_AI.md) · [MCP](MCP.md) · [验证范围](VERIFICATION.md) · [第三方声明](THIRD_PARTY_NOTICES.md)
 
 ## 许可证与维护者

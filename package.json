@@ -14,7 +14,9 @@
     "check": "npm run typecheck && npm run test && npm run build",
     "typecheck:installed": "npm run typecheck",
     "check:installed": "npm run check",
-    "coss:verify": "node scripts/ui-source-gates.mjs"
+    "coss:verify": "node scripts/ui-source-gates.mjs",
+    "coss:check": "npx --yes shadcn@4.24.1 add --dry-run",
+    "coss:add": "npx --yes shadcn@4.24.1 add"
   },
   "dependencies": {
     "@base-ui/react": "1.8.0",

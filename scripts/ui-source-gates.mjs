@@ -170,8 +170,9 @@ const radioGroup = await readFile(join(root, "src/components/ui/radio-group.tsx"
 requireIncludes(radioGroup, 'data-slot="radio-group"', "radio-group.tsx: missing COSS RadioGroup slot contract");
 requireIncludes(radioGroup, 'data-slot="radio"', "radio-group.tsx: missing COSS Radio slot contract");
 
-const collapsible = await readFile(join(root, "src/components/ui/collapsible.tsx"), "utf8");
+const collapsible = await readFile(join(root, "src/components/coss/collapsible.tsx"), "utf8");
 requireIncludes(collapsible, 'data-slot="collapsible-panel"', "collapsible.tsx: missing COSS CollapsiblePanel contract");
+requireIncludes(await readFile(join(root, "src/components/ui/collapsible.tsx"), "utf8"), "motion-reduce:transition-none", "collapsible.tsx: preserve reduced motion");
 
 const drawer = await readFile(join(root, "src/components/ui/drawer.tsx"), "utf8");
 requireIncludes(drawer, 'data-slot="drawer-popup"', "drawer.tsx: missing COSS DrawerPopup contract");
@@ -350,8 +351,9 @@ for (const file of await walk(join(root, "src"))) {
     }
     visit(tree);
   }
-  if (!rel.startsWith("src/components/ui/") && source.includes("@base-ui/react/")) {
-    failures.push(`${rel}: import Base UI through src/components/ui instead of feature/product code`);
+  if (!rel.startsWith("src/components/ui/") && !rel.startsWith("src/components/coss/") &&
+      (source.includes("@base-ui/react/") || source.includes("components/coss/"))) {
+    failures.push(`${rel}: import Base UI and COSS through src/components/ui instead of feature/product code`);
   }
   if (!rel.startsWith("src/components/ui/") && rel !== "src/components/spectrumui/hold-to-confirm.tsx" && /<button\b/.test(source)) {
     failures.push(`${rel}: native <button> bypasses the shared Button contract`);

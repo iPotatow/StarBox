@@ -11,10 +11,13 @@
     "prefix": ""
   },
   "iconLibrary": "phosphor",
+  "registries": {
+    "@coss": "https://coss.com/ui/r/{name}.json"
+  },
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
-    "ui": "@/components/ui",
+    "ui": "@/components/coss",
     "lib": "@/lib",
     "hooks": "@/hooks"
   }

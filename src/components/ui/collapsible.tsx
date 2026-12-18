@@ -1,30 +1,17 @@
 "use client";
 
-import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible";
-import type { ReactElement } from "react";
+import {
+  CollapsiblePanel as CossPanel,
+  type CollapsiblePrimitive,
+} from "@/components/coss/collapsible";
 import { cn } from "@/lib/utils";
+
+export { Collapsible, CollapsibleTrigger, CollapsiblePrimitive } from "@/components/coss/collapsible";
 
 type CollapsiblePanelProps = Omit<CollapsiblePrimitive.Panel.Props, "className"> & { className?: string };
 
-export function Collapsible(props: CollapsiblePrimitive.Root.Props): ReactElement {
-  return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />;
+export function CollapsiblePanel({ className, ...props }: CollapsiblePanelProps) {
+  return <CossPanel className={cn("motion-reduce:transition-none", className)} {...props} />;
 }
 
-export function CollapsibleTrigger(props: CollapsiblePrimitive.Trigger.Props): ReactElement {
-  return <CollapsiblePrimitive.Trigger data-slot="collapsible-trigger" {...props} />;
-}
-
-export function CollapsiblePanel({ className, ...props }: CollapsiblePanelProps): ReactElement {
-  return (
-    <CollapsiblePrimitive.Panel
-      data-slot="collapsible-panel"
-      className={cn(
-        "h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-200 data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-export { CollapsiblePrimitive, CollapsiblePanel as CollapsibleContent };
+export { CollapsiblePanel as CollapsibleContent };
